@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<title>Carrusel IG · El aceite que pones en tu mesa importa · Bosque de Olivos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anaheim&family=Dosis:wght@200..800&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<style>
+  /* =========================================
+     TOKENS
+     ========================================= */
+  :root {
+    --purple:        #902C93;
+    --purple-deep:   #5A1F4E;
+    --purple-ink:    #2A0820;
+    --purple-night:  #18060F;
+    --green:         #8ACC08;
+    --green-deep:    #2D5016;
+    --green-leaf:    #4F8B0E;
+    --orange:        #FE7F10;
+    --ochre:         #C68D2C;
+    --ochre-soft:    #E8C26E;
+    --red-lamp:      #9F3220;
+    --paper:         #FAF6EC;
+    --paper-warm:    #F2E8CC;
+    --cream:         #F5EFE0;
+    --cream-dark:    #E8DCC0;
+    --ink:           #1A0E1F;
+    --ink-soft:      #3E2A40;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { background: #1d121e; font-family: "Open Sans", sans-serif; color: var(--ink); }
+
+  body {
+    padding: 80px 0 140px;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(144,44,147,0.10), transparent 45%),
+      radial-gradient(circle at 90% 70%, rgba(138,204,8,0.06), transparent 50%);
+  }
+
+  /* Top meta header */
+  .meta-header {
+    max-width: 1080px;
+    margin: 0 auto 32px;
+    color: rgba(245,239,224,0.7);
+    font-family: "Anaheim", sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid rgba(245,239,224,0.15);
+    padding-bottom: 16px;
+    transform: scale(0.45);
+    transform-origin: top center;
+  }
+  .meta-header strong { color: var(--green); font-weight: 400; }
+
+  /* Stage: holds all slides */
+  .stage {
+    width: 1080px;
+    margin: 0 auto;
+    zoom: 0.45;
+  }
+  .stage[data-full="true"] { zoom: 1; }
+  .stage > * + * { margin-top: 60px; }
+
+  /* =========================================
+     SLIDE BASE
+     ========================================= */
+  .slide {
+    width: 1080px;
+    height: 1350px;
+    position: relative;
+    overflow: hidden;
+    font-family: "Open Sans", sans-serif;
+    padding: 84px 80px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+  }
+
+  /* paper grain overlay */
+  .slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.20 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.55;
+    mix-blend-mode: multiply;
+  }
+
+  /* PAGE CHROME */
+  .chrome-top, .chrome-bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "Anaheim", sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .chrome-bottom {
+    margin-top: auto;
+    padding-top: 40px;
+    border-top: 1px solid currentColor;
+    align-items: flex-end;
+  }
+  .chrome-bottom .signature { font-size: 16px; opacity: 0.9; }
+
+  .pagenum {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .pagenum .big {
+    font-family: "Dosis", sans-serif;
+    font-weight: 700;
+    font-size: 34px;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+  .pagenum .sep { opacity: 0.5; }
+  .pagenum .total { font-size: 16px; opacity: 0.7; }
+
+  /* Common label pill */
+  .label-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: "Anaheim", sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+  .label-pill::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  /* =========================================
+     SLIDE 1 — PORTADA
+     ========================================= */
+  .slide--cover {
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(254,127,16,0.18), transparent 55%),
+      linear-gradient(155deg, var(--purple) 0%, var(--purple-deep) 60%, var(--purple-ink) 100%);
+    color: var(--paper);
+  }
+  .slide--cover .chrome-top { color: rgba(245,239,224,0.75); }
+  .slide--cover .chrome-bottom { color: rgba(245,239,224,0.7); border-color: rgba(245,239,224,0.2); }
+
+  .cover-hero { margin-top: 100px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .cover-eyebrow {
+    font-family: "Anaheim", sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 40px;
+  }
+  .cover-line-1 {
+    font-family: "Dosis", sans-serif;
+    font-weight: 200;
+    font-size: 70px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .cover-line-2 {
+    font-family: "Anaheim", sans-serif;
+    font-style: italic;
+    font-size: 62px;
+    line-height: 1.05;
+    margin: 8px 0 18px;
+    color: var(--ochre-soft);
+    position: relative;
+    padding-left: 4px;
+  }
+  .cover-line-2 small {
+    font-family: "Anaheim", sans-serif;
+    font-size: 0.55em;
+    vertical-align: 0.5em;
+    margin: 0 6px;
+    opacity: 0.7;
+  }
+  .cover-line-3 {
+    font-family: "Dosis", sans-serif;
+    font-weight: 800;
+    font-size: 142px;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin-top: 12px;
+  }
+  .cover-line-3 .accent {
+    color: var(--green);
+    position: relative;
+  }
+  .cover-line-3 .accent::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 6px;
+    width: 100%; height: 14px;
+    background: var(--green);
+    opacity: 0.25;
+    z-index: -1;
+  }
+
+  .cover-sub {
+    margin-top: 60px;
+    max-width: 760px;
+    font-family: "Open Sans", sans-serif;
+    font-weight: 300;
+    font-size: 28px;
+    line-height: 1.5;
+    color: rgba(245,239,224,0.85);
+  }
+  .cover-sub strong { font-weight: 700; color: var(--paper); }
+
+  .cover-swipe {
+    margin-top: 50px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-family: "Anaheim", sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .cover-swipe svg { width: 56px; height: 14px; }
+
+  /* Decorative branch on cover */
+  .cover-branch {
+    position: absolute;
+    top: 130px;
+    right: 80px;
+    width: 320px;
+    color: rgba(138,204,8,0.45);
+    z-index: 1;
+  }
+
+  /* =========================================
+     SLIDE 2 — LAMPANTE
+     ========================================= */
+  .slide--lampante {
+    background:
+      radial-gradient(ellipse at 30% 100%, rgba(159,50,32,0.40), transparent 55%),
+      linear-gradient(170deg, #1a0a1f 0%, #2a1224 50%, #18060F 100%);
+    color: var(--paper);
+  }
+  .slide--lampante .chrome-top { color: rgba(245,239,224,0.6); }
+  .slide--lampante .chrome-bottom { color: rgba(245,239,224,0.6); border-color: rgba(245,239,224,0.15); }
+
+  .tier-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 80px;
+  }
+  .tier-tag .tier-circle {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--red-lamp);
+    color: var(--paper);
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Dosis", sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+  }
+  .slide--virgen .tier-tag .tier-circle { background: var(--ochre); color: var(--ink); }
+  .slide--aove .tier-tag .tier-circle { background: var(--green); color: var(--ink); }
+  .slide--eco .tier-tag .tier-circle { background: var(--green-deep); color: var(--paper); }
+
+  .tier-tag .tier-label {
+    font-family: "Anaheim", sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  .tier-title {
+    font-family: "Dosis", sans-serif;
+    font-weight: 800;
+    font-size: 178px;
+    line-height: 0.88;
+    letter-spacing: -0.025em;
+    margin: 30px 0 0;
+  }
+  .slide--lampante .tier-title { color: var(--paper); }
+  .slide--lampante .tier-title .strike {
+    position: relative;
+    display: inline-block;
+  }
+  .slide--lampante .tier-title .strike::after {
+    content: "";
+    position: absolute;
+    left: -10px; right: -10px;
+    top: 50%;
+    height: 8px;
+    background: var(--red-lamp);
+    transform: rotate(-3deg);
+  }
+
+  .tier-pullquote {
+    font-family: "Anaheim", sans-serif;
+    font-style: italic;
+    font-size: 38px;
+    line-height: 1.3;
+    margin: 22px 0 0;
+    color: var(--ochre-soft);
+    max-width: 700px;
+  }
+  .slide--virgen .tier-pullquote { color: var(--red-lamp); }
+  .slide--aove .tier-pullquote { color: var(--green-deep); }
+
+  /* Acidity meter — shared across tier slides */
+  .acidity {
+    margin: 56px 0 38px;
+    max-width: 700px;
+  }
+  .acidity-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 18px;
+  }
+  .acidity-head .lbl {
+    font-family: "Anaheim", sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .acidity-head .val {
+    font-family: "Dosis", sans-serif;
+    font-weight: 700;
+    font-size: 40px;
+    letter-spacing: -0.01em;
+  }
+  .acidity-track {
+    position: relative;
+    height: 10px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 999px;
+  }
+  .slide--virgen .acidity-track { background: rgba(26,14,31,0.10); }
+  .slide--aove .acidity-track { background: rgba(26,14,31,0.10); }
+  .acidity-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+  }
+  .acidity-ticks {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    font-family: "Anaheim", sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    opacity: 0.65;
+  }
+  .acidity-ticks span:nth-child(2),
+  .acidity-ticks span:nth-child(3) {
+    position: relative;
+  }
+
+  .slide--lampante .acidity-fill {
+    background: linear-gradient(90deg, var(--red-lamp), #e25640);
+    width: 100%;
+  }
+  .slide--lampante .acidity-fill::after {
+    content: ">2%";
+    position: absolute;
+    right: -8px; top: -42px;
+    font-family: "Dosis", sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--red-lamp);
+    background: var(--paper);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  .slide--virgen .acidity-fill {
+    background: linear-gradient(90deg, var(--ochre), var(--ochre-soft));
+    width: 85%;
+  }
+  .slide--aove .acidity-fill {
+    background: linear-gradient(90deg, var(--green-deep), var(--green));
+    width: 33%;
+  }
+
+  /* Bullets list */
+  .tier-bullets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 760px;
+  }
+  .tier-bullets li {
+    font-family: "Open Sans", sans-serif;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.4;
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+  }
+  .tier-bullets li::before {
+    content: "";
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: currentColor;
+    transform: translateY(2px);
+  }
+  .slide--lampante .tier-bullets li::before { background: var(--red-lamp); }
+  .slide--virgen  .tier-bullets li::before { background: var(--ochre); }
+  .slide--aove    .tier-bullets li::before { background: var(--green); }
+
+  .tier-bullets li strong { font-weight: 700; }
+  .slide--virgen .tier-bullets li strong { color: var(--red-lamp); }
+  .slide--aove .tier-bullets li strong { color: var(--green-deep); }
+  .slide--lampante .tier-bullets li strong { color: var(--ochre-soft); }
+
+  /* Lampante footer note */
+  .roman-note {
+    margin-top: 36px;
+    max-width: 740px;
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    padding: 22px 24px;
+    border-left: 3px solid var(--ochre);
+    background: rgba(254,127,16,0.08);
+  }
+  .roman-note svg { width: 78px; flex-shrink: 0; color: var(--ochre-soft); }
+  .roman-note p {
+    font-family: "Open Sans", sans-serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.5;
+    color: rgba(245,239,224,0.85);
+  }
+  .roman-note p strong { font-style: normal; color: var(--ochre-soft); }
+
+  /* =========================================
+     SLIDE 3 — VIRGEN
+     ========================================= */
+  .slide--virgen {
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(254,127,16,0.20), transparent 60%),
+      linear-gradient(170deg, #F2E8CC 0%, #E8D69C 100%);
+    color: var(--ink-soft);
+  }
+  .slide--virgen .chrome-top,
+  .slide--virgen .chrome-bottom {
+    color: var(--purple-deep);
+    border-color: rgba(58,14,50,0.25);
+  }
+  .slide--virgen .tier-title { color: var(--purple-deep); }
+  .slide--virgen .tier-title .accent { color: var(--ochre); }
+
+  /* =========================================
+     SLIDE 4 — AOVE
+     ========================================= */
+  .slide--aove {
+    background:
+      radial-gradient(ellipse at 0% 100%, rgba(138,204,8,0.25), transparent 60%),
+      linear-gradient(165deg, var(--paper) 0%, var(--cream) 50%, var(--cream-dark) 100%);
+    color: var(--ink-soft);
+  }
+  .slide--aove .chrome-top,
+  .slide--aove .chrome-bottom {
+    color: var(--purple-deep);
+    border-color: rgba(58,14,50,0.25);
+  }
+  .slide--aove .tier-title { color: var(--purple-deep); }
+  .slide--aove .tier-title .accent { color: var(--green-deep); }
+
+  .aove-stamp {
+    position: absolute;
+    top: 130px;
+    right: 70px;
+    width: 280px;
+    height: 280px;
+    z-index: 2;
+  }
+  .aove-stamp svg { width: 100%; height: 100%; }
+
+  /* =========================================
+     SLIDE 5 — PERO ESPERA
+     ========================================= */
+  .slide--twist {
+    background:
+      radial-gradient(circle at 50% 30%, rgba(254,127,16,0.18), transparent 40%),
+      linear-gradient(170deg, var(--purple-deep) 0%, var(--purple-ink) 100%);
+    color: var(--paper);
+  }
+  .slide--twist .chrome-top { color: rgba(245,239,224,0.7); }
+  .slide--twist .chrome-bottom { color: rgba(245,239,224,0.6); border-color: rgba(245,239,224,0.18); }
+
+  .twist-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 60px; }
+
+  .twist-hand {
+    font-family: "Dosis", sans-serif;
+    font-weight: 200;
+    font-size: 90px;
+    line-height: 0.95;
+    color: var(--ochre-soft);
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .twist-hand em {
+    font-family: "Anaheim", sans-serif;
+    font-style: italic;
+    color: var(--green);
+    font-size: 1em;
+  }
+
+  .twist-headline {
+    font-family: "Dosis", sans-serif;
+    font-weight: 800;
+    font-size: 110px;
+    line-height: 0.92;
+    letter-spacing: -0.022em;
+    margin-bottom: 50px;
+  }
+  .twist-headline mark {
+    background: linear-gradient(180deg, transparent 65%, var(--orange) 65%);
+    color: inherit;
+    padding: 0 6px;
+  }
+
+  .twist-prose {
+    font-family: "Open Sans", sans-serif;
+    font-weight: 300;
+    font-size: 30px;
+    line-height: 1.55;
+    max-width: 820px;
+    color: rgba(245,239,224,0.92);
+  }
+  .twist-prose p + p { margin-top: 18px; }
+  .twist-prose strong { font-weight: 700; color: var(--paper); }
+  .twist-prose .neg {
+    color: var(--ochre-soft);
+    font-weight: 700;
+  }
+
+  .twist-next {
+    margin-top: 56px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-family: "Anaheim", sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+
+  /* Magnifier graphic */
+  .twist-magnifier {
+    position: absolute;
+    bottom: 110px;
+    right: 70px;
+    width: 240px;
+    height: 240px;
+    color: var(--ochre-soft);
+    opacity: 0.5;
+  }
+
+  /* =========================================
+     SLIDE 6 — ECOLÓGICO
+     ========================================= */
+  .slide--eco {
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(138,204,8,0.30), transparent 50%),
+      linear-gradient(165deg, #f8f6e8 0%, #d8e5b6 100%);
+    color: var(--green-deep);
+  }
+  .slide--eco .chrome-top,
+  .slide--eco .chrome-bottom {
+    color: var(--green-deep);
+    border-color: rgba(45,80,22,0.30);
+  }
+  .slide--eco .tier-title { color: var(--green-deep); font-size: 156px; }
+  .slide--eco .tier-pullquote { color: var(--green-leaf); }
+
+  .eco-stamp {
+    position: absolute;
+    top: 110px;
+    right: 75px;
+    width: 230px;
+    height: 230px;
+    z-index: 2;
+  }
+
+  .eco-bullets {
+    margin-top: 30px;
+    max-width: 760px;
+    display: grid;
+    gap: 20px;
+  }
+  .eco-bullets li {
+    list-style: none;
+    font-family: "Open Sans", sans-serif;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.4;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .eco-bullets li svg {
+    width: 28px; height: 28px;
+    flex-shrink: 0;
+    color: var(--green-leaf);
+    margin-top: 4px;
+  }
+  .eco-bullets li strong { color: var(--green-deep); font-weight: 700; }
+
+  /* Acidity meter for eco - hidden, replaced by certification */
+
+  /* =========================================
+     SLIDE 7 — BOSQUE DE OLIVOS
+     ========================================= */
+  .slide--brand {
+    background:
+      radial-gradient(ellipse at 90% 100%, rgba(138,204,8,0.18), transparent 50%),
+      linear-gradient(165deg, var(--purple) 0%, var(--purple-deep) 55%, var(--purple-ink) 100%);
+    color: var(--paper);
+  }
+  .slide--brand .chrome-top { color: rgba(245,239,224,0.7); }
+  .slide--brand .chrome-bottom { color: rgba(245,239,224,0.7); border-color: rgba(245,239,224,0.2); }
+
+  .brand-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 30px;
+    position: relative;
+  }
+
+  .brand-eyebrow {
+    font-family: "Anaheim", sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 24px;
+  }
+  .brand-name {
+    font-family: "Dosis", sans-serif;
+    font-weight: 200;
+    font-size: 140px;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+  .brand-name .b1 { display: block; color: rgba(245,239,224,0.55); }
+  .brand-name .b2 { display: block; font-weight: 800; color: var(--paper); }
+
+  .brand-tagline {
+    margin-top: 24px;
+    font-family: "Anaheim", sans-serif;
+    font-style: italic;
+    font-size: 32px;
+    color: var(--ochre-soft);
+  }
+
+  .brand-bullets {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 36px;
+    max-width: 840px;
+  }
+  .brand-bullets li {
+    list-style: none;
+    font-family: "Open Sans", sans-serif;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.35;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    color: rgba(245,239,224,0.92);
+  }
+  .brand-bullets li svg {
+    width: 22px; height: 22px;
+    flex-shrink: 0;
+    color: var(--green);
+    margin-top: 5px;
+  }
+  .brand-bullets li strong { color: var(--paper); font-weight: 700; }
+
+  .brand-claim {
+    margin-top: 56px;
+    font-family: "Dosis", sans-serif;
+    font-weight: 700;
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    max-width: 800px;
+  }
+  .brand-claim .green { color: var(--green); }
+
+  .brand-handle {
+    margin-top: 32px;
+    font-family: "Anaheim", sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ochre-soft);
+  }
+  .brand-handle .at { color: var(--green); }
+
+  .brand-owl {
+    position: absolute;
+    bottom: 100px;
+    right: 60px;
+    width: 280px;
+    opacity: 0.25;
+    z-index: 1;
+    filter: brightness(2) contrast(0.7) saturate(0);
+  }
+
+  /* =========================================
+     CONTROLS
+     ========================================= */
+  .controls {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 100;
+    display: flex;
+    gap: 10px;
+  }
+  .ctrl {
+    padding: 14px 22px;
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--purple-deep);
+    font-family: "Dosis", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 13px;
+    border: 0;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.45);
+    transition: all 0.2s;
+  }
+  .ctrl:hover { background: var(--green); color: var(--ink); transform: translateY(-2px); }
+  .ctrl.is-active { background: var(--green); color: var(--ink); }
+
+  /* Helper text */
+  .help {
+    color: rgba(245,239,224,0.55);
+    font-family: "Anaheim", sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 60px auto 0;
+    max-width: 600px;
+    line-height: 1.7;
+  }
+  .help kbd {
+    font-family: "Open Sans", monospace;
+    background: rgba(245,239,224,0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: var(--green);
+  }
+
+  /* print: each slide on its own page at exact size */
+  @media print {
+    body { background: white; padding: 0; }
+    .stage { zoom: 1; width: 1080px; }
+    .stage > * + * { margin-top: 0; }
+    .meta-header, .controls, .help { display: none; }
+    .slide { page-break-after: always; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="meta-header">
+  <span><strong>Carrusel IG</strong> · El aceite que pones en tu mesa importa</span>
+  <span>7 slides · 1080 × 1350 · 4:5</span>
+</div>
+
+<main class="stage" id="stage">
+
+  <!-- ================================================
+       SLIDE 1 — PORTADA
+       ================================================ -->
+  <section id="slide-1" class="slide slide--cover">
+    <header class="chrome-top">
+      <span class="label-pill">Bosque de Olivos · Manual del aceite</span>
+      <span class="pagenum"><span class="big">01</span><span class="sep">/</span><span class="total">07</span></span>
+    </header>
+
+    <svg class="cover-branch" viewBox="0 0 320 200" fill="none">
+      <path d="M10 100 Q 80 60 160 90 T 310 80" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="55" cy="78" rx="22" ry="7" transform="rotate(-30 55 78)" fill="currentColor"/>
+      <ellipse cx="95" cy="68" rx="20" ry="6" transform="rotate(-15 95 68)" fill="currentColor"/>
+      <ellipse cx="140" cy="80" rx="22" ry="7" transform="rotate(5 140 80)" fill="currentColor"/>
+      <ellipse cx="190" cy="74" rx="20" ry="6" transform="rotate(-20 190 74)" fill="currentColor"/>
+      <ellipse cx="235" cy="78" rx="22" ry="7" transform="rotate(8 235 78)" fill="currentColor"/>
+      <ellipse cx="280" cy="73" rx="20" ry="6" transform="rotate(-12 280 73)" fill="currentColor"/>
+      <circle cx="120" cy="95" r="8" fill="#5A1F4E" opacity="0.9"/>
+      <circle cx="215" cy="92" r="7" fill="#5A1F4E" opacity="0.9"/>
+    </svg>
+
+    <div class="cover-hero">
+      <div class="cover-eyebrow">Nº 01 — La verdad sobre el AOVE</div>
+
+      <div class="cover-line-1">No todos los</div>
+      <div class="cover-line-2">«aceites de oliva»</div>
+      <div class="cover-line-3">son <span class="accent">aceite</span><br>de verdad.</div>
+
+      <p class="cover-sub">
+        Lo que la etiqueta <strong>NO te cuenta</strong> sobre lo que pones a tu comida. Una guía en siete pasos.
+      </p>
+
+      <div class="cover-swipe">
+        Desliza
+        <svg viewBox="0 0 56 14" fill="none">
+          <path d="M2 7 L52 7 M44 1 L52 7 L44 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <footer class="chrome-bottom">
+      <span>Sabiote · Jaén · Familia desde 1879</span>
+      <span class="signature">@bosquedeolivos</span>
+    </footer>
+  </section>
+
+  <!-- ================================================
+       SLIDE 2 — LAMPANTE
+       ================================================ -->
+  <section id="slide-2" class="slide slide--lampante">
+    <header class="chrome-top">
+      <span class="label-pill">Cap. 01 — Lo no comestible</span>
+      <span class="pagenum"><span class="big">02</span><span class="sep">/</span><span class="total">07</span></span>
+    </header>
+
+    <div class="tier-tag">
+      <span class="tier-circle">01</span>
+      <span class="tier-label">Tier · no apto para consumo</span>
+    </div>
+
+    <h1 class="tier-title"><span class="strike">Lampante</span></h1>
+    <p class="tier-pullquote">El que no te puedes comer.</p>
+
+    <div class="acidity">
+      <div class="acidity-head">
+        <span class="lbl">Acidez libre</span>
+        <span class="val">&gt; 2,0%</span>
+      </div>
+      <div class="acidity-track">
+        <div class="acidity-fill"></div>
+      </div>
+      <div class="acidity-ticks">
+        <span>0,0%</span>
+        <span>0,8%</span>
+        <span>2,0%</span>
+      </div>
+    </div>
+
+    <ul class="tier-bullets">
+      <li>Acidez <strong>superior al 2%</strong> — fuera del límite legal para consumo.</li>
+      <li>Aceitunas del suelo, dañadas o fermentadas.</li>
+      <li>Sabor y olor <strong>desagradables</strong>: avinado, rancio, atrojado.</li>
+      <li><strong>Prohibido</strong> su consumo directo. Solo se permite tras refinado industrial.</li>
+    </ul>
+
+    <div class="roman-note">
+      <svg viewBox="0 0 120 80" fill="currentColor" aria-hidden="true">
+        <path d="M20 55 Q 20 35 50 35 L 88 35 Q 105 35 110 45 Q 105 50 88 50 L 50 50 Q 30 50 30 60 L 30 65 Q 30 70 35 70 L 25 70 Q 18 70 18 65 Z"/>
+        <ellipse cx="55" cy="42" rx="3" ry="1.5" fill="#18060F"/>
+        <path d="M108 35 Q 113 24 110 14 Q 118 22 114 32 Q 118 26 116 18 Q 122 26 116 38" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <p>Su nombre viene de la antigua Roma: este aceite se usaba para encender las <strong>lámparas de aceite</strong>. Literalmente. No para comer.</p>
+    </div>
+
+    <footer class="chrome-bottom">
+      <span>Bosque de Olivos · Manual del aceite</span>
+      <span class="signature">@bosquedeolivos</span>
+    </footer>
+  </section>
+
+  <!-- ================================================
+       SLIDE 3 — VIRGEN
+       ================================================ -->
+  <section id="slide-3" class="slide slide--virgen">
+    <header class="chrome-top">
+      <span class="label-pill">Cap. 02 — Apto con defectos</span>
+      <span class="pagenum"><span class="big">03</span><span class="sep">/</span><span class="total">07</span></span>
+    </header>
+
+    <div class="tier-tag">
+      <span class="tier-circle">02</span>
+      <span class="tier-label">Tier · apto, defectuoso</span>
+    </div>
+
+    <h1 class="tier-title">Virgen</h1>
+    <p class="tier-pullquote">Cumple, pero con defectos.</p>
+
+    <div class="acidity">
+      <div class="acidity-head">
+        <span class="lbl">Acidez libre</span>
+        <span class="val">≤ 2,0%</span>
+      </div>
+      <div class="acidity-track">
+        <div class="acidity-fill"></div>
+      </div>
+      <div class="acidity-ticks">
+        <span>0,0%</span>
+        <span>0,8%</span>
+        <span>2,0%</span>
+      </div>
+    </div>
+
+    <ul class="tier-bullets">
+      <li>Acidez <strong>hasta el 2%</strong>.</li>
+      <li>Extracción <strong>mecánica</strong>, sin disolventes ni químicos.</li>
+      <li>Tiene <strong>ligeros defectos</strong> de sabor o aroma detectables en cata.</li>
+      <li><strong>Apto para cocinar</strong>, pero no es lo mejor que puedes ofrecer en una tostada.</li>
+    </ul>
+
+    <p style="margin-top: 40px; max-width: 740px; font-family: 'Open Sans', sans-serif; font-style: italic; font-size: 22px; line-height: 1.5; color: var(--purple-deep); opacity: 0.85;">
+      Conserva propiedades saludables, pero no llega al nivel de excelencia organoléptica.
+    </p>
+
+    <footer class="chrome-bottom">
+      <span>Bosque de Olivos · Manual del aceite</span>
+      <span class="signature">@bosquedeolivos</span>
+    </footer>
+  </section>
+
+  <!-- ================================================
+       SLIDE 4 — AOVE (VIRGEN EXTRA)
+       ================================================ -->
+  <section id="slide-4" class="slide slide--aove">
+    <header class="chrome-top">
+      <span class="label-pill">Cap. 03 — La excelencia</span>
+      <span class="pagenum"><span class="big">04</span><span class="sep">/</span><span class="total">07</span></span>
+    </header>
+
+    <div class="aove-stamp">
+      <svg viewBox="0 0 280 280">
+        <defs>
+          <path id="circletop" d="M 140,140 m -110,0 a 110,110 0 1,1 220,0 a 110,110 0 1,1 -220,0"/>
+        </defs>
+        <circle cx="140" cy="140" r="120" fill="none" stroke="#2D5016" stroke-width="2"/>
+        <circle cx="140" cy="140" r="108" fill="none" stroke="#2D5016" stroke-width="1" stroke-dasharray="3 3"/>
+        <text font-family="Anaheim" font-size="14" letter-spacing="6" fill="#2D5016">
+          <textPath href="#circletop" startOffset="50%" text-anchor="middle">CALIDAD MÁXIMA · ZUMO PURO DE ACEITUNA · CALIDAD MÁXIMA · </textPath>
+        </text>
+        <text x="140" y="138" text-anchor="middle" font-family="Dosis" font-weight="800" font-size="56" fill="#5A1F4E" letter-spacing="-2">AOVE</text>
+        <text x="140" y="170" text-anchor="middle" font-family="Anaheim" font-style="italic" font-size="20" fill="#8ACC08">Virgen Extra</text>
+        <line x1="65" y1="200" x2="215" y2="200" stroke="#2D5016" stroke-width="1.5"/>
+        <text x="140" y="218" text-anchor="middle" font-family="Anaheim" font-size="13" letter-spacing="3" fill="#2D5016">≤ 0,8% ACIDEZ</text>
+      </svg>
+    </div>
+
+    <div class="tier-tag">
+      <span class="tier-circle">03</span>
+      <span class="tier-label">Tier · excelencia</span>
+    </div>
+
+    <h1 class="tier-title" style="font-size: 156px;">Virgen<br><span style="color: var(--green-deep);">Extra</span></h1>
+    <p class="tier-pullquote">El zumo puro de aceituna.</p>
+
+    <div class="acidity">
+      <div class="acidity-head">
+        <span class="lbl">Acidez libre</span>
+        <span class="val">&lt; 0,8%</span>
+      </div>
+      <div class="acidity-track">
+        <div class="acidity-fill"></div>
+      </div>
+      <div class="acidity-ticks">
+        <span>0,0%</span>
+        <span>0,8%</span>
+        <span>2,0%</span>
+      </div>
+    </div>
+
+    <ul class="tier-bullets">
+      <li>Acidez <strong>inferior al 0,8%</strong>.</li>
+      <li><strong>Cero defectos</strong> organolépticos en cata oficial.</li>
+      <li>Solo procesos <strong>mecánicos a baja temperatura</strong>.</li>
+      <li>Rico en <strong>polifenoles</strong>, vitamina E y antioxidantes naturales.</li>
+    </ul>
+
+    <p style="margin-top: 40px; max-width: 700px; font-family: 'Open Sans', sans-serif; font-style: italic; font-size: 22px; line-height: 1.5; color: var(--green-deep);">
+      Es el único aceite que de verdad se gana el apellido <strong style="font-style: normal;">«oro líquido»</strong>… aunque en Bosque de Olivos preferimos no usarlo.
+    </p>
+
+    <footer class="chrome-bottom">
+      <span>Bosque de Olivos · Manual del aceite</span>
+      <span class="signature">@bosquedeolivos</span>
+    </footer>
+  </section>
+
+  <!-- ================================================
+       SLIDE 5 — PERO ESPERA
+       ================================================ -->
+  <section id="slide-5" class="slide slide--twist">
+    <header class="chrome-top">
+      <span class="label-pill">Pausa · Lo que no te cuentan</span>
+      <span class="pagenum"><span class="big">05</span><span class="sep">/</span><span class="total">07</span></span>
+    </header>
+
+    <svg class="twist-magnifier" viewBox="0 0 240 240" fill="none">
+      <circle cx="100" cy="100" r="72" stroke="currentColor" stroke-width="3"/>
+      <circle cx="100" cy="100" r="60" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+      <line x1="155" y1="155" x2="220" y2="220" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <!-- molecule inside -->
+      <circle cx="85" cy="92" r="6" fill="currentColor"/>
+      <circle cx="115" cy="82" r="5" fill="currentColor"/>
+      <circle cx="120" cy="115" r="7" fill="currentColor"/>
+      <circle cx="92" cy="118" r="5" fill="currentColor"/>
+      <line x1="85" y1="92" x2="115" y2="82" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="115" y1="82" x2="120" y2="115" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="120" y1="115" x2="92" y2="118" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="92" y1="118" x2="85" y2="92" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+
+    <div class="twist-body">
+      <div class="twist-hand">Pero <em>espera…</em></div>
+      <div class="twist-headline">
+        Aquí está<br>
+        el <mark>truco</mark> que<br>
+        casi nadie<br>
+        te cuenta.
+      </div>
+
+      <div class="twist-prose">
+        <p>Un AOVE puede ser <strong>excelente</strong> en cata… y aún así <span class="neg">contener residuos</span> de pesticidas, herbicidas o fertilizantes químicos del cultivo.</p>
+        <p>La calidad organoléptica <strong>no garantiza</strong> que sea limpio.</p>
+      </div>
+
+      <div class="twist-next">
+        Pasa al siguiente nivel
+        <svg viewBox="0 0 56 14" fill="none" width="56" height="14">
+          <path d="M2 7 L52 7 M44 1 L52 7 L44 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <footer class="chrome-bottom">
+      <span>Bosque de Olivos · Manual del aceite</span>
+      <span class="signature">@bosquedeolivos</span>
+    </footer>
+  </section>
+
+  <!-- ================================================
+       SLIDE 6 — AOVE ECOLÓGICO
+       ================================================ -->
+  <section id="slide-6" class="slide slide--eco">
+    <header class="chrome-top">
+      <span class="label-pill">Cap. 04 — El siguiente nivel</span>
+      <span class="pagenum"><span class="big">06</span><span class="sep">/</span><span class="total">07</span></span>
+    </header>
+
+    <div class="eco-stamp">
+      <svg viewBox="0 0 230 230">
+        <defs>
+          <path id="ecocircle" d="M 115,115 m -90,0 a 90,90 0 1,1 180,0 a 90,90 0 1,1 -180,0"/>
+        </defs>
+        <circle cx="115" cy="115" r="100" fill="#2D5016"/>
+        <circle cx="115" cy="115" r="90" fill="none" stroke="#8ACC08" stroke-width="2"/>
+        <text font-family="Anaheim" font-size="12" letter-spacing="5" fill="#F5EFE0">
+          <textPath href="#ecocircle" startOffset="50%" text-anchor="middle">CERTIFICADO ECOLÓGICO · EUROHOJA UE · </textPath>
+        </text>
+        <!-- Stars arranged as leaf -->
+        <g transform="translate(115 130)">
+          <g fill="#F5EFE0">
+            <circle cx="0" cy="-30" r="2.5"/>
+            <circle cx="20" cy="-22" r="2.5"/>
+            <circle cx="32" cy="-4" r="2.5"/>
+            <circle cx="30" cy="16" r="2.5"/>
+            <circle cx="15" cy="30" r="2.5"/>
+            <circle cx="-7" cy="32" r="2.5"/>
+            <circle cx="-25" cy="22" r="2.5"/>
+            <circle cx="-32" cy="2" r="2.5"/>
+            <circle cx="-25" cy="-18" r="2.5"/>
+            <circle cx="-8" cy="-28" r="2.5"/>
+          </g>
+          <!-- stem -->
+          <path d="M 0 -25 Q 6 0 -2 35" stroke="#F5EFE0" stroke-width="2" fill="none"/>
+        </g>
+        <text x="115" y="98" text-anchor="middle" font-family="Dosis" font-weight="700" font-size="20" fill="#F5EFE0" letter-spacing="2">100% ECO</text>
+      </svg>
+    </div>
+
+    <div class="tier-tag">
+      <span class="tier-circle">04</span>
+      <span class="tier-label">Tier · libre de químicos</span>
+    </div>
+
+    <h1 class="tier-title">AOVE<br>Ecológico</h1>
+    <p class="tier-pullquote">El siguiente nivel.</p>
+
+    <ul class="eco-bullets" style="margin-top: 30px;">
+      <li>
+        <svg viewBox="0 0 28 28" fill="none"><path d="M14 4 C 8 4 4 9 4 14 L 14 24 L 24 14 C 24 9 20 4 14 4 Z" fill="currentColor"/><path d="M14 8 Q 14 16 14 24" stroke="#fff" stroke-width="2"/></svg>
+        <span><strong>Cero pesticidas</strong>, herbicidas ni fertilizantes químicos.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="10" fill="currentColor"/><path d="M9 14 L13 18 L20 10" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        <span><strong>Abonos naturales</strong>: estiércol de oveja, humus de lombriz y biomasa.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 28 28" fill="none"><rect x="4" y="6" width="20" height="18" rx="2" fill="currentColor"/><line x1="4" y1="12" x2="24" y2="12" stroke="#fff" stroke-width="1.5"/><circle cx="14" cy="18" r="3" fill="#fff"/></svg>
+        <span><strong>Certificación oficial</strong> (Eurohoja UE) tras un periodo de conversión de tres años.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 4 V 14 L 20 18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <span><strong>Trazabilidad garantizada</strong> en cada paso, del olivar al envasado.</span>
+      </li>
+    </ul>
+
+    <footer class="chrome-bottom">
+      <span>Bosque de Olivos · Manual del aceite</span>
+      <span class="signature">@bosquedeolivos</span>
+    </footer>
+  </section>
+
+  <!-- ================================================
+       SLIDE 7 — BOSQUE DE OLIVOS
+       ================================================ -->
+  <section id="slide-7" class="slide slide--brand">
+    <header class="chrome-top">
+      <span class="label-pill">Y por eso existe</span>
+      <span class="pagenum"><span class="big">07</span><span class="sep">/</span><span class="total">07</span></span>
+    </header>
+
+    <img class="brand-owl" src="assets/Buho.png" alt="" aria-hidden="true">
+
+    <div class="brand-body">
+      <div class="brand-eyebrow">Sabiote · Jaén · 800 m · 1879</div>
+      <h1 class="brand-name">
+        <span class="b1">Bosque de</span>
+        <span class="b2">Olivos</span>
+      </h1>
+      <p class="brand-tagline">AOVE Picual ecológico · Familia productora desde hace seis generaciones.</p>
+
+      <ul class="brand-bullets">
+        <li>
+          <svg viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" fill="currentColor"/><path d="M7 11 L10 14 L15 8" stroke="#2A0820" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <span><strong>100% ecológico</strong> certificado CAAE.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" fill="currentColor"/><path d="M7 11 L10 14 L15 8" stroke="#2A0820" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <span><strong>Variedad Picual</strong>, la más rica en polifenoles.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" fill="currentColor"/><path d="M7 11 L10 14 L15 8" stroke="#2A0820" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <span><strong>Cosecha temprana</strong>, extracción en frío 22-24 ºC.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" fill="currentColor"/><path d="M7 11 L10 14 L15 8" stroke="#2A0820" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <span><strong>Del olivar a tu mesa</strong>, sin intermediarios.</span>
+        </li>
+      </ul>
+
+      <p class="brand-claim">El aceite que tu<br>cuerpo <span class="green">merece.</span></p>
+
+      <p class="brand-handle">
+        <span class="at">→</span> bosquedeolivos.com  ·  <span class="at">@</span>bosquedeolivos
+      </p>
+    </div>
+
+    <footer class="chrome-bottom">
+      <span>Pruébalo. Cuéntanoslo.</span>
+      <span class="signature">El Charquillo · Sabiote</span>
+    </footer>
+  </section>
+
+</main>
+
+<p class="help">
+  Pulsa <kbd>Tamaño real</kbd> para ver cada slide a 1080×1350 exacto.
+  Captura con Cleanshot o similar el elemento <kbd>#slide-1</kbd>, <kbd>#slide-2</kbd>… para exportar a PNG.
+</p>
+
+<aside class="controls">
+  <button class="ctrl" id="toggle-size">Tamaño real</button>
+</aside>
+
+<script>
+  const stage = document.getElementById('stage');
+  const btn = document.getElementById('toggle-size');
+  btn.addEventListener('click', () => {
+    const full = stage.getAttribute('data-full') === 'true';
+    if (full) {
+      stage.removeAttribute('data-full');
+      btn.textContent = 'Tamaño real';
+      btn.classList.remove('is-active');
+    } else {
+      stage.setAttribute('data-full', 'true');
+      btn.textContent = 'Vista previa';
+      btn.classList.add('is-active');
+    }
+  });
+</script>
+
+</body>
+</html>
